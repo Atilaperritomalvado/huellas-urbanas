@@ -15,30 +15,28 @@ export default function Home() {
           <a href="#contacto">Contacto</a>
         </nav>
 
-        <div className="flex flex-col sm:flex-row gap-3">
-          <a
-            href="/login"
-            className="bg-white text-slate-900 px-5 py-2 rounded-lg font-bold"
-          >
-            Iniciar Sesión
-          </a>
+      <div className="flex flex-col sm:flex-row gap-3">
 
-          <a
-            href="/registro"
-            className="bg-green-600 px-5 py-2 rounded-lg font-bold"
-          >
-            Registrarse
-          </a>
-          <a
-             href="/registro-paseador"
-             className="bg-purple-600 px-5 py-2 rounded-lg font-bold text-white"
-           >
-            Registrarse como Paseador
-          </a>
-        </div>
-      </header>
+ 
 
-      <section className="bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-500 text-white py-20 md:py-28 px-4 md:px-10 text-center">
+  <a
+    href="/login-paseador"
+    className="bg-blue-600 px-5 py-2 rounded-lg font-bold text-white"
+  >
+    Iniciar Sesión Paseador
+  </a>
+
+  <a
+    href="/registro-paseador"
+    className="bg-purple-600 px-5 py-2 rounded-lg font-bold text-white"
+  >
+    Registrarse como Paseador
+  </a>
+
+</div>
+         </header>
+
+         <section className="bg-gradient-to-r from-blue-700 via-cyan-600 to-blue-500 text-white py-20 md:py-28 px-4 md:px-10 text-center">
 
         <h2 className="text-4xl md:text-6xl font-extrabold mb-6">
 
