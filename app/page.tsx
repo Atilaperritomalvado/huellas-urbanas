@@ -29,6 +29,12 @@ export default function Home() {
           >
             Registrarse
           </a>
+          <a
+             href="/registro-paseador"
+             className="bg-purple-600 px-5 py-2 rounded-lg font-bold text-white"
+           >
+            Registrarse como Paseador
+          </a>
         </div>
       </header>
 

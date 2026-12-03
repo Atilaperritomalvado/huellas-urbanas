@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 
-export default function Registro() {
+export default function RegistroPaseador() {
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmarPassword, setConfirmarPassword] = useState("");
-
+  const [experiencia, setExperiencia] = useState("");
   const registrarUsuario = async () => {
     if (!nombre || !email || !password) {
       alert("Completa todos los campos");
