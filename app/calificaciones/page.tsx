@@ -1,17 +1,38 @@
 "use client";
 
 import ProtectedRoute from "../components/ProtectedRoute";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Calificaciones() {
   const [paseadorId, setPaseadorId] = useState("");
   const [estrellas, setEstrellas] = useState("5");
   const [comentario, setComentario] = useState("");
 
+  const [paseadores, setPaseadores] = useState<any[]>([]);
+
+  useEffect(() => {
+    const cargarPaseadores = async () => {
+      try {
+        const res = await fetch("/api/paseadores");
+        const data = await res.json();
+        setPaseadores(data);
+      } catch (error) {
+        console.error("Error al cargar paseadores:", error);
+      }
+    };
+
+    cargarPaseadores();
+  }, []);
+
   const enviarCalificacion = async () => {
     const usuario = JSON.parse(
       localStorage.getItem("usuarioLogueado") || "{}"
     );
+
+    if (!paseadorId) {
+      alert("Seleccioná un paseador");
+      return;
+    }
 
     await fetch("/api/calificaciones", {
       method: "POST",
@@ -34,9 +55,8 @@ export default function Calificaciones() {
   };
 
   return (
-    
+    <ProtectedRoute>
       <main className="min-h-screen bg-gray-100 p-10">
-
         <h1 className="text-4xl font-bold mb-10">
           Calificar Paseador
         </h1>
@@ -54,17 +74,14 @@ export default function Calificaciones() {
               Seleccionar Paseador
             </option>
 
-            <option value="1">
-              Valentina Ruiz
-            </option>
-
-            <option value="2">
-             Sofía López
-            </option>
-
-             <option value="3">
-             María Fernández
-          </option>
+            {paseadores.map((paseador) => (
+              <option
+                key={paseador.id}
+                value={paseador.id}
+              >
+                {paseador.nombre}
+              </option>
+            ))}
           </select>
 
           <select
@@ -99,8 +116,7 @@ export default function Calificaciones() {
           </button>
 
         </div>
-
       </main>
-    
+    </ProtectedRoute>
   );
 }
